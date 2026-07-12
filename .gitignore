@@ -20,6 +20,8 @@
 /public/storage
 /storage/*.key
 /storage/pail
+# Folder used to store downloaded images via the cli commands
+/storage/app/images
 /vendor
 _ide_helper.php
 Homestead.json
