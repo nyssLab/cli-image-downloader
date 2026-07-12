@@ -1,5 +1,6 @@
 <?php
 
+use App\Dto\ImageDownload\DownloadResult;
 use App\Services\ImageDownload\ImageDownloaderService;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
@@ -129,5 +130,49 @@ describe('failed downloads', function () {
 
         expect($result->success)->toBeFalse();
         expect($result->error)->toContain('Could not resolve host');
+    });
+});
+
+describe('DownloadResult DTO', function () {
+    it('success factory creates correct result', function () {
+        $result = DownloadResult::success('https://hello.org/img.jpg', 'images/img.jpg');
+
+        expect($result->success)->toBeTrue();
+        expect($result->url)->toBe('https://hello.org/img.jpg');
+        expect($result->filePath)->toBe('images/img.jpg');
+        expect($result->error)->toBeNull();
+    });
+
+    it('failed factory creates correct result', function () {
+        $result = DownloadResult::failed('https://hello.org/img.jpg', 'HTTP 500');
+
+        expect($result->success)->toBeFalse();
+        expect($result->url)->toBe('https://hello.org/img.jpg');
+        expect($result->filePath)->toBeNull();
+        expect($result->error)->toBe('HTTP 500');
+    });
+});
+
+describe('temp file cleanup', function () {
+    it('cleans up the temp file after a successful download', function () {
+        Http::fake([
+            'hello.org/image.jpg' => Http::response(fakeImageData(), 200),
+        ]);
+
+        $this->service->download('https://hello.org/image.jpg');
+
+        $tempFiles = glob(sys_get_temp_dir().'/img_download_*');
+        expect($tempFiles)->toBeEmpty();
+    });
+
+    it('cleans up the temp file after a failed download', function () {
+        Http::fake([
+            'hello.org/missing.jpg' => Http::response('Not Found', 404),
+        ]);
+
+        $this->service->download('https://hello.org/missing.jpg');
+
+        $tempFiles = glob(sys_get_temp_dir().'/img_download_*');
+        expect($tempFiles)->toBeEmpty();
     });
 });
