@@ -1,5 +1,7 @@
 # Design Decisions and Thinking Process
 
+A demo video of the tool can be found [here](https://www.youtube.com/watch?v=owv-qqnzz-c).
+
 ## Architecture
 
 ![class-relationships](class-relationships.png)
