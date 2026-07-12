@@ -1,0 +1,6 @@
+not-a-valid-url
+javascript:alert(1)
+ftp://files.hello.org/file.zip
+just-text
+http://
+://missing-scheme
