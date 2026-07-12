@@ -2,7 +2,7 @@
 
 ## Architecture
 
-![class-relationships](docs/class-relationships.png)
+![class-relationships](class-relationships.png)
 
 
 #### Parse Phase (top):
