@@ -2,7 +2,9 @@
 
 A CLI tool for batch-downloading images from a plain text file of URLs. Built with Laravel 13, PHP 8.3+, Laravel Sail (Docker), Redis queues, and Pest PHP.
 
-A demo video of the tool can be found [here](https://www.youtube.com/watch?v=owv-qqnzz-c).
+
+## A short Video walkthrough:
+https://www.youtube.com/watch?v=owv-qqnzz-c
 
 ## Requirements
 
