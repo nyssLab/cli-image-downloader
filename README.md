@@ -94,28 +94,7 @@ All settings are environment-driven via `config/image-downloader.php`:
 
 ## Architecture
 
-```
-┌──────────────────────────────────────────────────────┐
-│                   Artisan Command                    │
-│              images:download {file}                  │
-│                  {--sync} {--disk=}                  │
-└──────────┬───────────────────────────┬───────────────┘
-           │ --sync                    │ async (default)
-           ▼                           ▼
-┌────────────────────────────┐    ┌─────────────────────────────────┐
-│   ImageDownloaderService   │    │    DownloadImageJob             │
-│                            │    │   (ShouldQueue)                 │
-│  Http::sink() →            │    │   calls ImageDownloaderService  │
-│  Storage::put()            │    │    in handle()                  │
-└────────────────────────────┘    └─────────────────────────────────┘
-           ▲                           ▲
-           │                           │
-┌──────────┴───────────────────────────┴──────────────┐
-│                    UrlParser                        │
-│  reads file → splits whitespace → validates URLs    │
-│  returns ParsedUrlResult(validUrls, invalidUrls)    │
-└─────────────────────────────────────────────────────┘
-```
+![class-relationships](docs/class-relationships.png)
 
 | Component | Responsibility                                                      |
 |-----------|---------------------------------------------------------------------|
